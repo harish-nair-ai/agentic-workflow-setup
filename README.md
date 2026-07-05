@@ -10,22 +10,25 @@ This setup is based on **Kun Chen's** publicly documented workflow: ["L8 Princip
 
 ```
 skills/agentic-workflow-setup/
-  SKILL.md       # the actionable setup checklist an agent (or you) can follow
+  SKILL.md       # lean entry point (~180 words) - only this loads by default
+  checklist.md   # the actual step-by-step an agent executes autonomously
   reference.md   # full source-grounded write-up: what the video shows, on-screen
                  # evidence, confirmed repo links, chapter timestamps
 ```
 
+Split this way on purpose: skill descriptions and bodies load into context whenever they're relevant, so `SKILL.md` stays a minimal pointer and the heavy detail (`checklist.md`, `reference.md`) only loads when an agent actually acts on it — same progressive-disclosure principle the source video itself describes.
+
 ## Install as a skill
 
 ```bash
-npx skills add <your-github-user>/agentic-workflow-setup --skill agentic-workflow-setup -g
+npx skills add harish-nair-ai/agentic-workflow-setup --skill agentic-workflow-setup -g
 ```
 
 Or just copy `skills/agentic-workflow-setup/` into your agent's skills directory (e.g. `~/.claude/skills/`).
 
 ## Use it directly
 
-Point any coding agent at `skills/agentic-workflow-setup/SKILL.md` and ask it to work through the checklist, or read it yourself and run the steps manually. Read every install script before piping it to `sh` — this repo documents what to install, it doesn't grant a blanket rubber stamp on any of it.
+Point any coding agent at `skills/agentic-workflow-setup/SKILL.md` — it's written to be followed autonomously, and explicitly marks the few steps that are genuine human-only decisions (OAuth logins, reviewing a script before piping it to `sh`, another agent's own onboarding conversation). Or read `checklist.md` yourself and run the steps manually.
 
 ## License
 
