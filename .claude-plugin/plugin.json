@@ -1,0 +1,13 @@
+{
+  "name": "agentic-workflow-setup",
+  "description": "Sets up a machine for parallel, agent-heavy engineering work: Claude Code plugin hygiene, a global memory file, a parallel-agent terminal layout, and a five-tool stack for planning, review, worktree pooling, overnight runs, and multi-agent orchestration. Based on Kun Chen's workflow (github.com/kunchenguid).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Harish Nair",
+    "email": "harish.nair.ai@gmail.com"
+  },
+  "homepage": "https://github.com/harish-nair-ai/agentic-workflow-setup",
+  "repository": "https://github.com/harish-nair-ai/agentic-workflow-setup",
+  "license": "MIT",
+  "keywords": ["agentic", "productivity", "terminal", "cmux", "worktree", "orchestration", "setup"]
+}

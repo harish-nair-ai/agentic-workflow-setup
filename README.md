@@ -9,6 +9,9 @@ This setup is based on **Kun Chen's** publicly documented workflow: ["L8 Princip
 ## What's in here
 
 ```
+.claude-plugin/
+  marketplace.json   # lets Claude Code add this repo as a plugin marketplace
+  plugin.json        # plugin manifest (name, version, author, license)
 skills/agentic-workflow-setup/
   SKILL.md       # lean entry point (~180 words) - only this loads by default
   checklist.md   # the actual step-by-step an agent executes autonomously
@@ -18,13 +21,24 @@ skills/agentic-workflow-setup/
 
 Split this way on purpose: skill descriptions and bodies load into context whenever they're relevant, so `SKILL.md` stays a minimal pointer and the heavy detail (`checklist.md`, `reference.md`) only loads when an agent actually acts on it — same progressive-disclosure principle the source video itself describes.
 
-## Install as a skill
+## Install
+
+**Option A — native Claude Code plugin marketplace** (recommended, no third-party CLI):
+
+```
+/plugin marketplace add harish-nair-ai/agentic-workflow-setup
+/plugin install agentic-workflow-setup@agentic-workflow-setup
+```
+
+Validated with `claude plugin validate .` (Claude Code v2.1.201+).
+
+**Option B — Vercel's `skills` CLI:**
 
 ```bash
 npx skills add harish-nair-ai/agentic-workflow-setup --skill agentic-workflow-setup -g
 ```
 
-Or just copy `skills/agentic-workflow-setup/` into your agent's skills directory (e.g. `~/.claude/skills/`).
+**Option C — copy manually:** copy `skills/agentic-workflow-setup/` into your agent's skills directory (e.g. `~/.claude/skills/`).
 
 ## Use it directly
 
