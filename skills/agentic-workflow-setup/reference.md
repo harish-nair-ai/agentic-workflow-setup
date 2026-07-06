@@ -277,6 +277,21 @@ Executed against Harish's stated pain points (parallel work, overnight/long-runn
 3. Once firstmate is onboarded, try `no-mistakes init` inside one of your real project repos (not this notes folder, which isn't a git repo) to wire up the push-gate pipeline, and `treehouse` inside a repo to confirm the worktree pool works with cmux panes.
 4. Reconsider the `andrej-karpathy-skills` disable above — if you actually want some of its guidelines, look at its content directly rather than re-enabling the whole plugin blind.
 
+## 13b. Independent-environment verification (2026-07-06)
+
+Re-ran every install command in this skill from scratch in a throwaway Docker container (`node:20-bookworm`, no dotfiles, no prior state — simulating a brand-new user's machine, not this one) to check the claim "every detail should work for everyone," not just "it worked once on Harish's laptop."
+
+| Step | Result |
+|---|---|
+| `/plugin marketplace add harish-nair-ai/agentic-workflow-setup` + `/plugin install agentic-workflow-setup@agentic-workflow-setup` (against the real public GitHub repo, fresh `claude` CLI install, no auth) | Worked exactly as documented; skill files landed correctly in the plugin cache |
+| `npx skills add kunchenguid/lavish-axi --skill lavish -g` (checklist's original wording) | **Bug found**: hangs forever on an interactive "Installation method" prompt when no TTY is attached — nothing gets installed, no error surfaces. Fixed by adding a trailing `-y`; confirmed that installs cleanly. Checklist §4 updated. |
+| `no-mistakes` install script | Clean — OS/arch detection correctly picked `linux/arm64`, binary installed and ran (`v1.31.2`) |
+| `treehouse` install script | Clean — same pattern, `v2.0.0` installed and ran |
+| `gnhf` (`npm install -g gnhf`) | Clean, `v0.1.41` |
+| `firstmate` clone | Clean, `AGENTS.md` present as expected |
+
+Not re-verified in the container (out of scope / needs a human or a real macOS+cmux host): `gh auth login`, firstmate's interactive onboarding, `no-mistakes init` inside a real project, and the cmux terminal config (cmux is a native macOS app — the container test only exercises the tmux-path guidance, which has no concrete file to validate against).
+
 ---
 
 ## 14. Full timestamped transcript

@@ -45,7 +45,7 @@ Ask (or infer from context) which of these pain points are live before installin
 
 | Tool | Install |
 |---|---|
-| `lavish` (planning feedback is a wall of text) | `npx skills add kunchenguid/lavish-axi --skill lavish -g` |
+| `lavish` (planning feedback is a wall of text) | `npx --yes skills add kunchenguid/lavish-axi --skill lavish -g -y` — **the trailing `-y` is required**, not optional: without it the installer's "Installation method" prompt blocks forever with no TTY attached, and the skill silently never gets installed (verified in a clean non-interactive container) |
 | `no-mistakes` (reviewing finished work is a bottleneck) | **STOP-then-run**: `curl -fsSL https://raw.githubusercontent.com/kunchenguid/no-mistakes/main/docs/install.sh -o /tmp/nm-install.sh`, read it, then `sh /tmp/nm-install.sh` |
 | `treehouse` (worktree/parallel-session bookkeeping) | **STOP-then-run**: same pattern, script at `https://kunchenguid.github.io/treehouse/install.sh` |
 | `gnhf` (bounded autonomous/overnight runs) | `npm install -g gnhf` (plain registry install, no STOP needed) |
